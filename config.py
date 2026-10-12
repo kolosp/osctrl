@@ -6,8 +6,8 @@ import os
 from pathlib import Path
 
 # The current "Flash Lite" model id. Override with GEMINI_MODEL if Google
-# changes the naming (older id: gemini-2.0-flash-lite).
-DEFAULT_MODEL = "gemini-2.5-flash-lite"
+# changes the naming (older id: gemini-2.5-flash-lite).
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
 
 
 def _load_dotenv(path: Path | None = None) -> None:

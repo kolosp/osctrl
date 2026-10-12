@@ -24,7 +24,7 @@ def build_parser() -> argparse.ArgumentParser:
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
     p.add_argument("--goal", "-g", help="Initial prompt / goal. If omitted, you are asked interactively.")
-    p.add_argument("--model", default=None, help="Gemini model id (default: GEMINI_MODEL env or gemini-2.5-flash-lite).")
+    p.add_argument("--model", default=None, help="Gemini model id (default: GEMINI_MODEL env or gemini-3.5-flash-lite).")
     p.add_argument("--max-steps", type=int, default=25, help="Maximum number of agent steps before giving up.")
     p.add_argument("--delay", type=float, default=1.0, help="Seconds to wait after each action so the UI settles.")
     p.add_argument("--dry-run", action="store_true", help="Print actions instead of executing them.")

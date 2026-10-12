@@ -35,7 +35,7 @@ Create a `.env` file (copy `.env.example`) or export an env var:
 export GEMINI_API_KEY="your-key-here"
 ```
 
-The default model is `gemini-2.5-flash-lite` (the current Flash Lite id).
+The default model is `gemini-3.5-flash-lite` (the current Flash Lite id).
 Override it with `GEMINI_MODEL` or `--model`.
 
 ## Run
