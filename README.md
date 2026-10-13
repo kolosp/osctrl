@@ -38,6 +38,20 @@ export GEMINI_API_KEY="your-key-here"
 The default model is `gemini-3.5-flash-lite` (the current Flash Lite id).
 Override it with `GEMINI_MODEL` or `--model`.
 
+### Thinking / reasoning
+
+Flash-Lite is weak without reasoning, so thinking is enabled at **maximum** by
+default:
+
+- Gemini 3.x models: `thinking_level=high` (override with `--thinking-level
+  minimal|low|medium|high`, or `GEMINI_THINKING_LEVEL`).
+- Gemini 2.5 models: `thinking_budget=24576` (the max for Flash / Flash-Lite;
+  override with `--thinking-budget N`, or `GEMINI_THINKING_BUDGET`).
+- Disable it with `--no-thinking`.
+
+The model is asked to think, but thoughts are excluded from the response text,
+so they never pollute the JSON action the agent parses.
+
 ## Run
 
 ```bash

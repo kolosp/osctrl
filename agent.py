@@ -38,6 +38,12 @@ Rules:
   click another element, move the mouse elsewhere, use a keyboard shortcut, or
   scroll. Never repeat an action that had no effect.
 - Prefer keyboard shortcuts over pixel-perfect clicking when possible.
+- The terminal/editor that launched this agent may be visible in the
+  screenshot. Do NOT type or click in it unless the goal explicitly requires
+  running shell commands there; first click the intended application so it has
+  focus.
+- After acting, verify in the next screenshot that the action had the intended
+  effect before continuing.
 """
 
 

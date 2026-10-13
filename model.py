@@ -9,9 +9,38 @@ from google.genai import types
 class GeminiModel:
     """Thin wrapper around the google-genai SDK for multimodal chat."""
 
-    def __init__(self, api_key: str, model: str):
+    def __init__(
+        self,
+        api_key: str,
+        model: str,
+        thinking_level: str | None = None,
+        thinking_budget: int | None = None,
+        temperature: float = 0.2,
+    ):
         self.client = genai.Client(api_key=api_key)
         self.model = model
+        self.thinking_level = thinking_level
+        self.thinking_budget = thinking_budget
+        self.temperature = temperature
+
+    def _config(self, system_instruction: str) -> types.GenerateContentConfig:
+        kwargs: dict = {
+            "system_instruction": system_instruction,
+            "temperature": self.temperature,
+        }
+
+        thinking: dict = {}
+        if self.thinking_level:
+            thinking["thinking_level"] = self.thinking_level
+        if self.thinking_budget is not None:
+            thinking["thinking_budget"] = self.thinking_budget
+        if thinking:
+            # Keep the reasoning out of response.text so the JSON parser only
+            # ever sees the final action object.
+            thinking["include_thoughts"] = False
+            kwargs["thinking_config"] = types.ThinkingConfig(**thinking)
+
+        return types.GenerateContentConfig(**kwargs)
 
     def generate(self, messages: list[dict], system_instruction: str) -> str:
         """Send the full conversation and return the model's text reply.
@@ -31,10 +60,7 @@ class GeminiModel:
         response = self.client.models.generate_content(
             model=self.model,
             contents=contents,
-            config=types.GenerateContentConfig(
-                system_instruction=system_instruction,
-                temperature=0.2,
-            ),
+            config=self._config(system_instruction),
         )
         return response.text or ""
 
