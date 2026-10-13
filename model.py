@@ -15,18 +15,17 @@ class GeminiModel:
         model: str,
         thinking_level: str | None = None,
         thinking_budget: int | None = None,
-        temperature: float = 0.2,
     ):
         self.client = genai.Client(api_key=api_key)
         self.model = model
         self.thinking_level = thinking_level
         self.thinking_budget = thinking_budget
-        self.temperature = temperature
 
     def _config(self, system_instruction: str) -> types.GenerateContentConfig:
+        # Sampling parameters (e.g. temperature) are deliberately left at the
+        # model defaults; overriding them can degrade reasoning models.
         kwargs: dict = {
             "system_instruction": system_instruction,
-            "temperature": self.temperature,
         }
 
         thinking: dict = {}
